@@ -1,4 +1,4 @@
-package it.unicam.cs.ids.hackhub.domain.valueobject;
+package it.unicam.cs.ids.hackhub.domain.valueobject.ids;
 
 import java.util.Objects;
 import java.util.UUID;

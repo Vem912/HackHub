@@ -1,8 +1,8 @@
 package it.unicam.cs.ids.hackhub.domain.entity;
 
 import it.unicam.cs.ids.hackhub.domain.valueobject.PaymentDetails;
-import it.unicam.cs.ids.hackhub.domain.valueobject.TeamId;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 
 import java.util.List;
 import java.util.Objects;

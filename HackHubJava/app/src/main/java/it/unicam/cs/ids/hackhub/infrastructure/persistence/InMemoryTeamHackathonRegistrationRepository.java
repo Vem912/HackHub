@@ -3,8 +3,8 @@ package it.unicam.cs.ids.hackhub.infrastructure.persistence;
 import it.unicam.cs.ids.hackhub.application.port.out.TeamHackathonRegistrationRepository;
 import it.unicam.cs.ids.hackhub.domain.entity.Hackathon;
 import it.unicam.cs.ids.hackhub.domain.enums.HackathonState;
-import it.unicam.cs.ids.hackhub.domain.valueobject.HackathonId;
-import it.unicam.cs.ids.hackhub.domain.valueobject.TeamId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
 import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;

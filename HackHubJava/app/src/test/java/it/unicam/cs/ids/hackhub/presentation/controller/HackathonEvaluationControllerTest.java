@@ -48,7 +48,7 @@ public class HackathonEvaluationControllerTest {
                 .thenReturn(List.of(new EvaluationResult(
                         evaluationId, submissionId, judgeId, BigDecimal.valueOf(9.5), "Excellent.")));
 
-        mockMvc.perform(get("/hackathons/{hackathonId}/evaluation", hackathonId)
+        mockMvc.perform(get("/hackathons/{hackathonId}/evaluation/listHackathonEvaluation", hackathonId)
                         .param("organizerId", organizerId.toString()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].evaluationId").value(evaluationId.toString()))
@@ -62,7 +62,7 @@ public class HackathonEvaluationControllerTest {
 
     @Test
     public void rejectsMissingOrganizerId() throws Exception {
-        mockMvc.perform(get("/hackathons/{hackathonId}/evaluation", UUID.randomUUID()))
+        mockMvc.perform(get("/hackathons/{hackathonId}/evaluation/listHackathonEvaluation", UUID.randomUUID()))
                 .andExpect(status().isBadRequest());
     }
 
@@ -71,7 +71,7 @@ public class HackathonEvaluationControllerTest {
         var hackathonId = UUID.randomUUID();
         var judgeId = UUID.randomUUID();
 
-        mockMvc.perform(post("/hackathons/{hackathonId}/evaluation/complete", hackathonId)
+        mockMvc.perform(post("/hackathons/{hackathonId}/evaluation/completeHackathonEvaluation", hackathonId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"judgeId":"%s"}
@@ -84,7 +84,7 @@ public class HackathonEvaluationControllerTest {
 
     @Test
     public void rejectsCompletionWithoutJudgeId() throws Exception {
-        mockMvc.perform(post("/hackathons/{hackathonId}/evaluation/complete", UUID.randomUUID())
+        mockMvc.perform(post("/hackathons/{hackathonId}/evaluation/completeHackathonEvaluation", UUID.randomUUID())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
                 .andExpect(status().isBadRequest());

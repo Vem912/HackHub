@@ -5,7 +5,7 @@ import it.unicam.cs.ids.hackhub.application.exception.HackathonNotFoundException
 import it.unicam.cs.ids.hackhub.application.port.in.ListHackathonSubmissionsUseCase;
 import it.unicam.cs.ids.hackhub.application.port.out.HackathonRepository;
 import it.unicam.cs.ids.hackhub.application.port.out.SubmissionRepository;
-import it.unicam.cs.ids.hackhub.domain.valueobject.HackathonId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;

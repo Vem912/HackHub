@@ -13,7 +13,7 @@ import it.unicam.cs.ids.hackhub.domain.entity.Team;
 import it.unicam.cs.ids.hackhub.domain.enums.HackathonState;
 import it.unicam.cs.ids.hackhub.domain.enums.StaffRole;
 import it.unicam.cs.ids.hackhub.domain.valueobject.StaffAssignment;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import it.unicam.cs.ids.hackhub.infrastructure.persistence.InMemoryHackathonRepository;
 import it.unicam.cs.ids.hackhub.infrastructure.persistence.InMemoryTeamHackathonRegistrationRepository;
 import it.unicam.cs.ids.hackhub.infrastructure.persistence.InMemoryTeamRepository;
@@ -21,7 +21,6 @@ import it.unicam.cs.ids.hackhub.support.TestDataFactory;
 import org.junit.Test;
 
 import java.util.List;
-import java.util.UUID;
 
 import static org.junit.Assert.assertThrows;
 

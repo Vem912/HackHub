@@ -8,7 +8,8 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.Optional;
-import it.unicam.cs.ids.hackhub.domain.valueobject.HackathonId;
+import java.util.List;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 
 /**
  * In-memory adapter for the hackathon persistence port.
@@ -30,5 +31,10 @@ public class InMemoryHackathonRepository implements HackathonRepository {
     @Override
     public Optional<Hackathon> findById(HackathonId hackathonId) {
         return Optional.ofNullable(hackathons.get(hackathonId.value()));
+    }
+
+    @Override
+    public List<Hackathon> findAll() {
+        return List.copyOf(hackathons.values());
     }
 }

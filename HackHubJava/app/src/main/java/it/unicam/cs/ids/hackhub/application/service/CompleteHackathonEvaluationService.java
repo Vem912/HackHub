@@ -9,11 +9,13 @@ import it.unicam.cs.ids.hackhub.application.port.in.CompleteHackathonEvaluationU
 import it.unicam.cs.ids.hackhub.application.port.out.EvaluationRepository;
 import it.unicam.cs.ids.hackhub.application.port.out.HackathonRepository;
 import it.unicam.cs.ids.hackhub.application.port.out.SubmissionRepository;
+import it.unicam.cs.ids.hackhub.application.service.utils.RankingCalculator;
 import it.unicam.cs.ids.hackhub.domain.entity.Evaluation;
 import it.unicam.cs.ids.hackhub.domain.entity.Submission;
 import it.unicam.cs.ids.hackhub.domain.enums.StaffRole;
-import it.unicam.cs.ids.hackhub.domain.valueobject.HackathonId;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
@@ -25,15 +27,28 @@ public class CompleteHackathonEvaluationService implements CompleteHackathonEval
     private final HackathonRepository hackathonRepository;
     private final SubmissionRepository submissionRepository;
     private final EvaluationRepository evaluationRepository;
+    private final RankingCalculator rankingCalculator;
 
+    @Autowired
     public CompleteHackathonEvaluationService(
             HackathonRepository hackathonRepository,
             SubmissionRepository submissionRepository,
             EvaluationRepository evaluationRepository
     ) {
+        this(hackathonRepository, submissionRepository, evaluationRepository,
+                new RankingCalculator());
+    }
+
+    public CompleteHackathonEvaluationService(
+            HackathonRepository hackathonRepository,
+            SubmissionRepository submissionRepository,
+            EvaluationRepository evaluationRepository,
+            RankingCalculator rankingCalculator
+    ) {
         this.hackathonRepository = Objects.requireNonNull(hackathonRepository);
         this.submissionRepository = Objects.requireNonNull(submissionRepository);
         this.evaluationRepository = Objects.requireNonNull(evaluationRepository);
+        this.rankingCalculator = Objects.requireNonNull(rankingCalculator);
     }
 
     /**
@@ -65,7 +80,9 @@ public class CompleteHackathonEvaluationService implements CompleteHackathonEval
         var submissionIds = submissionRepository.findByHackathon(hackathon.id()).stream()
                 .map(Submission::id)
                 .collect(Collectors.toSet());
-        var evaluatedSubmissionIds = evaluationRepository.findAllBySubmissionIds(submissionIds).stream()
+        var submissions = submissionRepository.findByHackathon(hackathon.id());
+        var evaluations = evaluationRepository.findAllBySubmissionIds(submissionIds);
+        var evaluatedSubmissionIds = evaluations.stream()
                 .map(Evaluation::submissionId)
                 .collect(Collectors.toSet());
 
@@ -73,7 +90,8 @@ public class CompleteHackathonEvaluationService implements CompleteHackathonEval
             throw new EvaluationsIncompleteException("The evaluation phase cannot be completed because some submissions have not been evaluated.");
         }
 
-        hackathon.completeEvaluation();
+        var ranking = rankingCalculator.calculate(submissions, evaluations);
+        hackathon.completeEvaluation(ranking);
         hackathonRepository.save(hackathon);
     }
 }

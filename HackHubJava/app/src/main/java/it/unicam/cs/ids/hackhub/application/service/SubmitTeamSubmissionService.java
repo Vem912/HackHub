@@ -14,9 +14,9 @@ import it.unicam.cs.ids.hackhub.application.port.out.TeamRepository;
 import it.unicam.cs.ids.hackhub.application.service.utils.SubmissionFileValidator;
 import it.unicam.cs.ids.hackhub.domain.entity.Submission;
 import it.unicam.cs.ids.hackhub.domain.enums.HackathonState;
-import it.unicam.cs.ids.hackhub.domain.valueobject.HackathonId;
-import it.unicam.cs.ids.hackhub.domain.valueobject.TeamId;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

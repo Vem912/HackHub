@@ -8,7 +8,7 @@ import it.unicam.cs.ids.hackhub.domain.valueobject.StaffAssignment;
 import it.unicam.cs.ids.hackhub.domain.valueobject.StaffStructure;
 import it.unicam.cs.ids.hackhub.domain.valueobject.SubmissionFile;
 import it.unicam.cs.ids.hackhub.domain.valueobject.TimeConstraints;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

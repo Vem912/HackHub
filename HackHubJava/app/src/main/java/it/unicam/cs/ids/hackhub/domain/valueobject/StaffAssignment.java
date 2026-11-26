@@ -1,6 +1,7 @@
 package it.unicam.cs.ids.hackhub.domain.valueobject;
 
 import it.unicam.cs.ids.hackhub.domain.enums.StaffRole;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 
 import java.util.Objects;
 

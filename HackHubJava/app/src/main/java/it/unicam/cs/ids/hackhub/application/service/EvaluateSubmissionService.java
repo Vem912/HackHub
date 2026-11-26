@@ -12,7 +12,7 @@ import it.unicam.cs.ids.hackhub.application.port.out.HackathonRepository;
 import it.unicam.cs.ids.hackhub.application.port.out.SubmissionRepository;
 import it.unicam.cs.ids.hackhub.domain.entity.Evaluation;
 import it.unicam.cs.ids.hackhub.domain.enums.StaffRole;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;

@@ -1,5 +1,7 @@
 package it.unicam.cs.ids.hackhub.domain.valueobject;
 
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;

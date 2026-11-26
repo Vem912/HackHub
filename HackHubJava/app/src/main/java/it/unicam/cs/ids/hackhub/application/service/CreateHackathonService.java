@@ -9,7 +9,7 @@ import it.unicam.cs.ids.hackhub.domain.enums.StaffRole;
 import it.unicam.cs.ids.hackhub.domain.valueobject.StaffAssignment;
 import it.unicam.cs.ids.hackhub.domain.valueobject.StaffStructure;
 import it.unicam.cs.ids.hackhub.domain.valueobject.TimeConstraints;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

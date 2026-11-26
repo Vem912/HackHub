@@ -1,16 +1,17 @@
 package it.unicam.cs.ids.hackhub.domain.entity;
 
 import it.unicam.cs.ids.hackhub.domain.enums.HackathonState;
-import it.unicam.cs.ids.hackhub.domain.valueobject.HackathonId;
+import it.unicam.cs.ids.hackhub.domain.enums.PrizePaymentStatus;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.RankingEntry;
 import it.unicam.cs.ids.hackhub.domain.valueobject.StaffStructure;
-import it.unicam.cs.ids.hackhub.domain.valueobject.TeamId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.TimeConstraints;
 
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.UUID;
+import java.util.List;
 
 /**
  * Aggregate root for a hackathon, its staff, schedule, prize and lifecycle state.
@@ -26,7 +27,9 @@ public class Hackathon {
     private final BigDecimal prize;
     private final int maxTeamMembers;
     private TeamId winnerTeamId;
+    private List<RankingEntry> ranking;
     private boolean evaluationCompleted;
+    private PrizePaymentStatus prizePaymentStatus;
 
     private Hackathon(
             HackathonId id,
@@ -52,7 +55,9 @@ public class Hackathon {
         this.timeConstraints = Objects.requireNonNull(timeConstraints, "timeConstraints cannot be null");
         this.state = HackathonState.REGISTRATION_OPEN;
         winnerTeamId = null;
+        ranking = List.of();
         evaluationCompleted = false;
+        prizePaymentStatus = PrizePaymentStatus.PENDING;
     }
 
     /**
@@ -124,6 +129,11 @@ public class Hackathon {
         return Optional.ofNullable(winnerTeamId);
     }
 
+    /** Returns the ranking calculated when the evaluation phase was completed. */
+    public List<RankingEntry> ranking() {
+        return List.copyOf(ranking);
+    }
+
     /**
      * Changes the lifecycle state.
      *
@@ -178,15 +188,35 @@ public class Hackathon {
         return evaluationCompleted;
     }
 
+    public PrizePaymentStatus prizePaymentStatus() {
+        return prizePaymentStatus;
+    }
+
+    public void markPrizePaid() {
+        if (state != HackathonState.CONCLUDED) {
+            throw new IllegalStateException("Cannot pay the prize before concluding the hackathon");
+        }
+        if (winnerTeamId == null) {
+            throw new IllegalStateException("Cannot pay the prize without a winner");
+        }
+        prizePaymentStatus = PrizePaymentStatus.PAID;
+    }
+
     /**
      * Completes the evaluation phase.
      */
-    public void completeEvaluation() {
+    public void completeEvaluation(List<RankingEntry> ranking) {
         if (state != HackathonState.UNDER_EVALUATION) {
             throw new IllegalStateException(
                     "The hackathon is not under evaluation.");
         }
 
+        this.ranking = List.copyOf(Objects.requireNonNull(ranking, "ranking cannot be null"));
         evaluationCompleted = true;
+    }
+
+    /** Completes the evaluation phase without a ranking for backwards compatibility. */
+    public void completeEvaluation() {
+        completeEvaluation(List.of());
     }
 }

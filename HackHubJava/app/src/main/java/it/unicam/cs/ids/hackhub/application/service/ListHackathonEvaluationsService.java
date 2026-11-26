@@ -12,8 +12,8 @@ import it.unicam.cs.ids.hackhub.application.port.out.SubmissionRepository;
 import it.unicam.cs.ids.hackhub.domain.entity.Evaluation;
 import it.unicam.cs.ids.hackhub.domain.entity.Submission;
 import it.unicam.cs.ids.hackhub.domain.enums.StaffRole;
-import it.unicam.cs.ids.hackhub.domain.valueobject.HackathonId;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;

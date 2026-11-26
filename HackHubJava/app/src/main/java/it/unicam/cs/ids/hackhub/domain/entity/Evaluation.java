@@ -1,6 +1,6 @@
 package it.unicam.cs.ids.hackhub.domain.entity;
 
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 
 import java.util.Objects;
 import java.util.UUID;

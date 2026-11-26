@@ -12,7 +12,7 @@ import it.unicam.cs.ids.hackhub.domain.entity.Hackathon;
 import it.unicam.cs.ids.hackhub.domain.entity.Team;
 import it.unicam.cs.ids.hackhub.domain.enums.HackathonState;
 import it.unicam.cs.ids.hackhub.domain.valueobject.SubmissionFile;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import it.unicam.cs.ids.hackhub.infrastructure.persistence.InMemoryHackathonRepository;
 import it.unicam.cs.ids.hackhub.infrastructure.persistence.InMemorySubmissionRepository;
 import it.unicam.cs.ids.hackhub.infrastructure.persistence.InMemoryTeamRepository;

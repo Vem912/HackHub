@@ -7,7 +7,7 @@ import it.unicam.cs.ids.hackhub.application.port.in.CreateTeamUseCase;
 import it.unicam.cs.ids.hackhub.application.port.out.TeamRepository;
 import it.unicam.cs.ids.hackhub.domain.entity.Team;
 import it.unicam.cs.ids.hackhub.domain.valueobject.PaymentDetails;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;

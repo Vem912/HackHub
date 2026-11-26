@@ -1,7 +1,7 @@
 package it.unicam.cs.ids.hackhub.application.port.out;
 
 import it.unicam.cs.ids.hackhub.domain.entity.Team;
-import it.unicam.cs.ids.hackhub.domain.valueobject.TeamId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
 
 import java.util.Optional;
 

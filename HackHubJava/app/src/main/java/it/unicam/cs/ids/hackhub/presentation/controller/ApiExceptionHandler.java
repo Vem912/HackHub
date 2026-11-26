@@ -46,6 +46,37 @@ public class ApiExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
     }
 
+    @ExceptionHandler({
+            RankingNotAvailableException.class,
+            HackathonAlreadyConcludedException.class
+    })
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ProblemDetail handleRankingConflict(RuntimeException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler({
+            HackathonNotConcludedException.class,
+            PrizeAlreadyPaidException.class,
+            WinnerNotAvailableException.class
+    })
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ProblemDetail handlePrizeConflict(RuntimeException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(PaymentMethodException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ProblemDetail handlePaymentMethod(PaymentMethodException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
+
+    @ExceptionHandler(PaymentProviderException.class)
+    @ResponseStatus(HttpStatus.BAD_GATEWAY)
+    public ProblemDetail handlePaymentProvider(PaymentProviderException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, exception.getMessage());
+    }
+
     @ExceptionHandler(EvaluationAlreadyCompletedException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ProblemDetail handleEvaluationAlreadyCompleted(EvaluationAlreadyCompletedException exception) {

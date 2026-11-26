@@ -2,6 +2,8 @@ package it.unicam.cs.ids.hackhub.presentation.controller;
 
 import it.unicam.cs.ids.hackhub.application.dto.result.RegisterTeamToHackathonResult;
 import it.unicam.cs.ids.hackhub.application.port.in.CreateHackathonUseCase;
+import it.unicam.cs.ids.hackhub.application.port.in.ConcludeHackathonUseCase;
+import it.unicam.cs.ids.hackhub.application.port.in.PayHackathonPrizeUseCase;
 import it.unicam.cs.ids.hackhub.application.port.in.RegisterTeamToHackathonUseCase;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +35,12 @@ public class HackathonControllerTest {
     @MockBean
     private RegisterTeamToHackathonUseCase registerTeamToHackathonUseCase;
 
+    @MockBean
+    private ConcludeHackathonUseCase concludeHackathonUseCase;
+
+    @MockBean
+    private PayHackathonPrizeUseCase payHackathonPrizeUseCase;
+
     @Test
     public void registersTeamFromRequestDto() throws Exception {
         var hackathonId = UUID.randomUUID();
@@ -41,7 +49,7 @@ public class HackathonControllerTest {
         when(registerTeamToHackathonUseCase.register(any()))
                 .thenReturn(new RegisterTeamToHackathonResult(teamId, hackathonId));
 
-        mockMvc.perform(post("/hackathons/{hackathonId}/teams", hackathonId)
+        mockMvc.perform(post("/hackathons/{hackathonId}/registerTeamToHackathon", hackathonId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"userId":"%s","teamId":"%s"}
@@ -55,7 +63,7 @@ public class HackathonControllerTest {
 
     @Test
     public void rejectsInvalidRegistrationRequest() throws Exception {
-        mockMvc.perform(post("/hackathons/{hackathonId}/teams", UUID.randomUUID())
+        mockMvc.perform(post("/hackathons/{hackathonId}/registerTeamToHackathon", UUID.randomUUID())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"userId":"","teamId":""}

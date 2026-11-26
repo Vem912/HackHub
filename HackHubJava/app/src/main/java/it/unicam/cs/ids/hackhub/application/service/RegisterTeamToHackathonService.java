@@ -15,10 +15,10 @@ import it.unicam.cs.ids.hackhub.application.port.out.HackathonRepository;
 import it.unicam.cs.ids.hackhub.application.port.out.TeamHackathonRegistrationRepository;
 import it.unicam.cs.ids.hackhub.application.port.out.TeamRepository;
 import it.unicam.cs.ids.hackhub.domain.enums.HackathonState;
-import it.unicam.cs.ids.hackhub.domain.valueobject.HackathonId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.StaffAssignment;
-import it.unicam.cs.ids.hackhub.domain.valueobject.TeamId;
-import it.unicam.cs.ids.hackhub.domain.valueobject.UserId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
