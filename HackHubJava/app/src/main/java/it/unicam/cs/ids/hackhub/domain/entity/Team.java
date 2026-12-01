@@ -51,6 +51,11 @@ public class Team {
         return paymentDetails;
     }
 
+    /** Returns true if the given user is a member of the team, false otherwise. */
+    public boolean isMember(UserId userId) {
+        return members.contains(userId);
+    }
+
     /** Replaces the details used to receive the team's prize payment. */
     public void changePaymentDetails(PaymentDetails paymentDetails) {
         this.paymentDetails = Objects.requireNonNull(paymentDetails, "paymentDetails cannot be null");

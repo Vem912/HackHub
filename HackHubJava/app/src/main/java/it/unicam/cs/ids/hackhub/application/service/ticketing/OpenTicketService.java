@@ -47,7 +47,7 @@ public class OpenTicketService implements OpenTicketUseCase {
         var team = teamRepository.findById(command.teamId())
                 .orElseThrow(TeamNotFoundException::new);
 
-        if (!team.members().contains(command.userId())) {
+        if (!team.isMember(command.userId())) {
             throw new TeamMemberNotAuthorizedException();
         }
         var hackathon = hackathonRepository.findById(command.hackathonId())
