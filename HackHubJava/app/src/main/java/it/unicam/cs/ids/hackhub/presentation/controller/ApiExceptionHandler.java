@@ -100,4 +100,10 @@ public class ApiExceptionHandler {
     public ProblemDetail handleTeamRegistration(TeamRegistrationException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
     }
+
+    @ExceptionHandler(TeamNotRegisteredException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ProblemDetail handleTeamNotRegistered(TeamNotRegisteredException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
 }

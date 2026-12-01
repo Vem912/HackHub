@@ -4,12 +4,11 @@ import it.unicam.cs.ids.hackhub.domain.entity.Ticket;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TicketId;
-import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface TicketRepository {
+public interface TicketsRepository {
 
     void save(Ticket ticket);
 
@@ -17,5 +16,5 @@ public interface TicketRepository {
 
     List<Ticket> findAllByHackathonId(HackathonId hackathonId);
 
-    List<Ticket> findByRequesterId(TeamId requesterId, HackathonId hackathonId);
+    List<Ticket> findByTeamAndHackathonId(TeamId requesterId, HackathonId hackathonId);
 }

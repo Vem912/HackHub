@@ -38,13 +38,15 @@ public class TicketController {
             @RequestParam UUID requesterId, //da sostituire con l'id dell'utente autenticato @AuthenticationPrincipal AuthenticatedUser user
             @Valid @RequestBody OpenTicketRequest request
     ){
-        var result = openTicketUseCase.openTicket(new OpenTicketCommand(
+        var command = new OpenTicketCommand(
                 new UserId(requesterId),
                 new TeamId(teamId),
                 new HackathonId(hackathonId),
                 request.subject(),
                 request.message()
-        ));
+        );
+
+        var result = openTicketUseCase.openTicket(command);
 
         return new OpenTicketResponse(
                 result.ticketId().id()
