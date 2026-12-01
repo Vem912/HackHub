@@ -28,11 +28,15 @@ public class InMemoryTicketsRepository implements TicketsRepository {
 
     @Override
     public List<Ticket> findAllByHackathonId(HackathonId hackathonId) {
-        return List.of();
+        return tickets.values().stream()
+                .filter(ticket -> ticket.hackathonId().equals(hackathonId))
+                .toList();
     }
 
     @Override
     public List<Ticket> findByTeamAndHackathonId(TeamId requesterId, HackathonId hackathonId) {
-        return List.of();
+        return tickets.values().stream()
+                .filter(ticket -> ticket.requesterId().equals(requesterId) && ticket.hackathonId().equals(hackathonId))
+                .toList();
     }
 }

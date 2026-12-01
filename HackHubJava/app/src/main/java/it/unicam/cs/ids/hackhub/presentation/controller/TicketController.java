@@ -1,6 +1,9 @@
 package it.unicam.cs.ids.hackhub.presentation.controller;
 
 import it.unicam.cs.ids.hackhub.application.dto.command.OpenTicketCommand;
+import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListHackathonTicketsCommand;
+import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListTeamTicketsCommand;
+import it.unicam.cs.ids.hackhub.application.port.in.ticketing.ListTicketsUseCase;
 import it.unicam.cs.ids.hackhub.application.port.in.ticketing.OpenTicketUseCase;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
@@ -23,11 +26,13 @@ import java.util.UUID;
 public class TicketController {
 
     private final OpenTicketUseCase openTicketUseCase;
+    private final ListTicketsUseCase listTicketsUseCase;
 
     public TicketController(
-            OpenTicketUseCase openTicketUseCase
+            OpenTicketUseCase openTicketUseCase, ListTicketsUseCase listTicketsUseCase
     ) {
         this.openTicketUseCase = openTicketUseCase;
+        this.listTicketsUseCase = listTicketsUseCase;
     }
 
     @PostMapping("/teams/{teamId}/tickets")
@@ -54,22 +59,55 @@ public class TicketController {
     }
 
     @GetMapping("/tickets")
+    @ResponseStatus(HttpStatus.CREATED)
     public List<TicketResponse> listHackathonTickets(
             @PathVariable UUID hackathonId,
-            @RequestParam(required = false) TicketStateFilter state,
+            //@RequestParam(required = false) TicketStateFilter state, TODO funzione di filtraggio da implementare
             @RequestParam UUID mentorId //da sostituire con l'id dell'utente autenticato @AuthenticationPrincipal AuthenticatedUser user
     ){
-        return null;
+        var command = new ListHackathonTicketsCommand(
+                new HackathonId(hackathonId),
+                new UserId(mentorId)
+        );
+
+        var result = listTicketsUseCase.listHackathonTickets(command);
+
+        return result.stream()
+                .map(ticket -> new TicketResponse(
+                        ticket.ticketId().id(),
+                        ticket.requesterId().value(),
+                        ticket.subject(),
+                        ticket.createdAt(),
+                        ticket.state().name()
+                ))
+                .toList();
     }
 
     @GetMapping("/teams/{teamId}/tickets")
+    @ResponseStatus(HttpStatus.CREATED)
     public List<TicketResponse> listTeamTickets(
             @PathVariable UUID hackathonId,
             @PathVariable UUID teamId,
-            @RequestParam(required = false) TicketStateFilter state,
+            //@RequestParam(required = false) TicketStateFilter state, TODO funzione di filtraggio da implementare
             @RequestParam UUID teamMemberId //da sostituire con l'id dell'utente autenticato @AuthenticationPrincipal AuthenticatedUser user
     ){
-        return null;
+        var command = new ListTeamTicketsCommand(
+                new HackathonId(hackathonId),
+                new TeamId(teamId),
+                new UserId(teamMemberId)
+        );
+
+        var result = listTicketsUseCase.listTeamTickets(command);
+
+        return result.stream()
+                .map(ticket -> new TicketResponse(
+                        ticket.ticketId().id(),
+                        ticket.requesterId().value(),
+                        ticket.subject(),
+                        ticket.createdAt(),
+                        ticket.state().name()
+                ))
+                .toList();
     }
 
     @GetMapping("/tickets/{ticketId}/messages")

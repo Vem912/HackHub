@@ -7,7 +7,7 @@ import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TicketId;
 import java.time.LocalDateTime;
 
 public record TicketResult(
-        TicketId id,
+        TicketId ticketId,
         TeamId requesterId,
         String subject,
         LocalDateTime createdAt,

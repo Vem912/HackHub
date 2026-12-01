@@ -2,11 +2,13 @@ package it.unicam.cs.ids.hackhub.domain.entity;
 
 import it.unicam.cs.ids.hackhub.domain.enums.HackathonState;
 import it.unicam.cs.ids.hackhub.domain.enums.PrizePaymentStatus;
+import it.unicam.cs.ids.hackhub.domain.enums.StaffRole;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.RankingEntry;
 import it.unicam.cs.ids.hackhub.domain.valueobject.StaffStructure;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.TimeConstraints;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 
 import java.math.BigDecimal;
 import java.util.Objects;
@@ -219,4 +221,9 @@ public class Hackathon {
     public void completeEvaluation() {
         completeEvaluation(List.of());
     }
+
+    public Optional<StaffRole> roleOf(UserId userId) {
+        return staffStructure.roleOf(userId);
+    }
+
 }

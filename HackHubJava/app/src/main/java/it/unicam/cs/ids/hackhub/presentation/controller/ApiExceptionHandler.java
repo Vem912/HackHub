@@ -106,4 +106,10 @@ public class ApiExceptionHandler {
     public ProblemDetail handleTeamNotRegistered(TeamNotRegisteredException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
     }
+
+    @ExceptionHandler(MentorNotAuthorizedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ProblemDetail handleMentorNotAuthorized(MentorNotAuthorizedException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, exception.getMessage());
+    }
 }

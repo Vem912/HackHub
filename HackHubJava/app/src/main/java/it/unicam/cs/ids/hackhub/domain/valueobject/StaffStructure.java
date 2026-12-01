@@ -1,10 +1,9 @@
 package it.unicam.cs.ids.hackhub.domain.valueobject;
 
+import it.unicam.cs.ids.hackhub.domain.enums.StaffRole;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Immutable staff assignments for one hackathon.
@@ -21,5 +20,21 @@ public record StaffStructure(List<StaffAssignment> assignments) {
                         "A user cannot have more than one staff role in the same hackathon: " + assignment.userId());
             }
         }
+    }
+
+    /**
+     * Checks if a user is assigned as a mentor in this staff structure.
+     *
+     * @param userId The user identifier to check.
+     * @return Otional containing the staff role if the user is assigned, or empty if not assigned.
+     * @throws NullPointerException if userId is null.
+     */
+    public Optional<StaffRole> roleOf(UserId userId) {
+        Objects.requireNonNull(userId, "userId cannot be null");
+
+        return assignments.stream()
+                .filter(assignment -> assignment.userId().equals(userId))
+                .map(StaffAssignment::role)
+                .findFirst();
     }
 }
