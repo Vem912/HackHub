@@ -19,7 +19,8 @@ public class CreateTeamServiceTest {
         var command = new CreateTeamCommand(
                 "HackHub",
                 UUID.randomUUID(),
-                "Payment details");
+                "Payment details",
+                "user@example.com");
 
         var result = service.create(command);
 
@@ -31,11 +32,11 @@ public class CreateTeamServiceTest {
     public void rejectsUserWhoAlreadyBelongsToATeam() {
         var service = new CreateTeamService(new InMemoryTeamRepository());
         UUID userId = UUID.randomUUID();
-        service.create(new CreateTeamCommand("First", userId, "Payment details"));
+        service.create(new CreateTeamCommand("First", userId, "Payment details", "user@example.com"));
 
         assertThrows(
                 UserAlreadyInTeamException.class,
-                () -> service.create(new CreateTeamCommand("Second", userId, "Payment details")));
+                () -> service.create(new CreateTeamCommand("Second", userId, "Payment details", "user@example.com")));
     }
 
     @Test
@@ -43,9 +44,9 @@ public class CreateTeamServiceTest {
         var service = new CreateTeamService(new InMemoryTeamRepository());
 
         var first = service.create(new CreateTeamCommand(
-                "First", UUID.randomUUID(), "First payment details"));
+                "First", UUID.randomUUID(), "First payment details", "user@example.com"));
         var second = service.create(new CreateTeamCommand(
-                "Second", UUID.randomUUID(), "Second payment details"));
+                "Second", UUID.randomUUID(), "Second payment details", "user2@example.com"));
 
         assertNotEquals(first.id(), second.id());
     }

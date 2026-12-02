@@ -225,5 +225,4 @@ public class Hackathon {
     public Optional<StaffRole> roleOf(UserId userId) {
         return staffStructure.roleOf(userId);
     }
-
 }

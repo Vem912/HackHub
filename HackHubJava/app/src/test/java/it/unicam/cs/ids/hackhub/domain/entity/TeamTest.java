@@ -1,5 +1,6 @@
 package it.unicam.cs.ids.hackhub.domain.entity;
 
+import it.unicam.cs.ids.hackhub.domain.valueobject.EmailAddress;
 import it.unicam.cs.ids.hackhub.domain.valueobject.PaymentDetails;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import org.junit.Test;
@@ -16,13 +17,15 @@ public class TeamTest {
     public void createsTeamWithCreatorAsItsOnlyMember() {
         UserId creatorId = new UserId(UUID.randomUUID());
         PaymentDetails paymentDetails = new PaymentDetails("IBAN: example");
+        EmailAddress emailAddress = new EmailAddress("user@example.com");
 
-        Team team = Team.create("Team name", creatorId, paymentDetails);
+        Team team = Team.create("Team name", creatorId, paymentDetails, emailAddress);
 
         assertNotNull(team.id());
         assertEquals("Team name", team.name());
         assertEquals(List.of(creatorId), team.members());
         assertEquals(paymentDetails, team.paymentDetails());
+        assertEquals(emailAddress, team.emailAddress());
     }
 
     @Test
@@ -30,7 +33,8 @@ public class TeamTest {
         Team team = Team.create(
                 "Team name",
                 new UserId(UUID.randomUUID()),
-                new PaymentDetails("Initial details"));
+                new PaymentDetails("Initial details"),
+                new EmailAddress("user@example.com"));
         PaymentDetails updatedDetails = new PaymentDetails("Updated details");
 
         team.changePaymentDetails(updatedDetails);
@@ -43,6 +47,7 @@ public class TeamTest {
         assertThrows(IllegalArgumentException.class, () -> Team.create(
                 " ",
                 new UserId(UUID.randomUUID()),
-                new PaymentDetails("Payment details")));
+                new PaymentDetails("Payment details"),
+                new EmailAddress("user@example.com")));
     }
 }

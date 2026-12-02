@@ -6,6 +6,7 @@ import it.unicam.cs.ids.hackhub.application.exception.UserAlreadyInTeamException
 import it.unicam.cs.ids.hackhub.application.port.in.CreateTeamUseCase;
 import it.unicam.cs.ids.hackhub.application.port.out.TeamRepository;
 import it.unicam.cs.ids.hackhub.domain.entity.Team;
+import it.unicam.cs.ids.hackhub.domain.valueobject.EmailAddress;
 import it.unicam.cs.ids.hackhub.domain.valueobject.PaymentDetails;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import org.springframework.stereotype.Service;
@@ -28,7 +29,9 @@ public class CreateTeamService implements CreateTeamUseCase {
         var team = Team.create(
                 command.name(),
                 creatorId,
-                new PaymentDetails(command.paymentDetails()));
+                new PaymentDetails(command.paymentDetails()),
+                new EmailAddress(command.emailAddress())
+        );
         if (!teamRepository.saveIfMembersAvailable(team)) {
             throw new UserAlreadyInTeamException();
         }

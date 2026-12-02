@@ -32,7 +32,9 @@ public class TeamController {
         var command = new CreateTeamCommand(
                 request.name(),
                 request.creatorId(),
-                request.paymentDetails());
+                request.paymentDetails(),
+                request.emailAddress()
+        );
         var result = createTeamUseCase.create(command);
         return new CreateTeamResponse(result.id(), result.name());
     }

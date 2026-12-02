@@ -3,11 +3,7 @@ package it.unicam.cs.ids.hackhub.support;
 import it.unicam.cs.ids.hackhub.domain.entity.Hackathon;
 import it.unicam.cs.ids.hackhub.domain.entity.Team;
 import it.unicam.cs.ids.hackhub.domain.enums.HackathonState;
-import it.unicam.cs.ids.hackhub.domain.valueobject.PaymentDetails;
-import it.unicam.cs.ids.hackhub.domain.valueobject.StaffAssignment;
-import it.unicam.cs.ids.hackhub.domain.valueobject.StaffStructure;
-import it.unicam.cs.ids.hackhub.domain.valueobject.SubmissionFile;
-import it.unicam.cs.ids.hackhub.domain.valueobject.TimeConstraints;
+import it.unicam.cs.ids.hackhub.domain.valueobject.*;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 
 import java.io.ByteArrayOutputStream;
@@ -31,7 +27,7 @@ public final class TestDataFactory {
     }
 
     public static Team team(UserId member) {
-        return Team.create("Team", member, new PaymentDetails("Payment"));
+        return Team.create("Team", member, new PaymentDetails("Payment"),new EmailAddress("user@example.com"));
     }
 
     public static Hackathon hackathon(

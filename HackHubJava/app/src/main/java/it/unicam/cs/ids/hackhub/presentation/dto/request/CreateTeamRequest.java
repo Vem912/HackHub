@@ -9,6 +9,7 @@ import java.util.UUID;
 public record CreateTeamRequest(
         @NotBlank String name,
         @NotNull UUID creatorId,
-        @NotBlank String paymentDetails
+        @NotBlank String paymentDetails,
+        @NotBlank String emailAddress
 ) {
 }
