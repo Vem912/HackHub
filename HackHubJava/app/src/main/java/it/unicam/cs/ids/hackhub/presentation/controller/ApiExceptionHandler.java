@@ -95,6 +95,12 @@ public class ApiExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
+    @ExceptionHandler({TicketNotFoundException.class, TicketAccessDeniedException.class})
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ProblemDetail handleTicketNotFoundOrInaccessible(RuntimeException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "The ticket was not found.");
+    }
+
     @ExceptionHandler(TeamRegistrationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ProblemDetail handleTeamRegistration(TeamRegistrationException exception) {

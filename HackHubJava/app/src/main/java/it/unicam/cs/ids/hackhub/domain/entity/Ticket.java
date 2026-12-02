@@ -34,7 +34,7 @@ public class Ticket {
         this.id = Objects.requireNonNull(id, "id cannot be null");
         this.requesterId = Objects.requireNonNull(requesterId, "requesterId cannot be null");
         this.hackathonId = Objects.requireNonNull(hackathonId, "hackathonId cannot be null");
-        this.subject = requireText(subject, "subject");
+        this.subject = requireText(subject);
         this.createdAt = Objects.requireNonNull(createdAt, "createdAt cannot be null");
         this.state = TicketState.OPEN;
     }
@@ -49,15 +49,14 @@ public class Ticket {
     ) {
         var ticket = new Ticket(
                 TicketId.generate(), requesterId, hackathonId, subject, createdAt);
-        ticket.messages.add(TicketMessage.fromTeam(
-                initialSenderId, initialMessage, createdAt));
+        ticket.addTeamMessage(initialSenderId, initialMessage, createdAt);
         return ticket;
     }
 
     public void takeInCharge(UserId mentorId) {
         Objects.requireNonNull(mentorId, "mentorId cannot be null");
         if (state != TicketState.OPEN) {
-            throw new IllegalStateException("Ticket is not pending");
+            throw new IllegalStateException("Ticket in in state " + state + ", it must be OPEN to be taken in charge");
         }
         this.mentorId = mentorId;
         this.state = TicketState.IN_PROGRESS;
@@ -65,27 +64,22 @@ public class Ticket {
 
     public void close() {
         if (state != TicketState.IN_PROGRESS) {
-            throw new IllegalStateException("Ticket is not in progress");
+            throw new IllegalStateException("Ticket in in state " + state + ", it must be IN_PROGRESS to be closed");
         }
         this.state = TicketState.CLOSED;
     }
 
-    public void addMessage(UserId senderId, String text, LocalDateTime sentAt) {
-        if (state != TicketState.IN_PROGRESS) {
-            throw new IllegalStateException("Ticket is not in progress");
-        }
-        if (senderId.equals(mentorId)) {
-            addMentorMessage(senderId, text, sentAt);
-        } else {
-            addTeamMessage(senderId, text, sentAt);
-        }
-    }
-
     private void addTeamMessage(UserId senderId, String text, LocalDateTime sentAt) {
+        if (this.state == TicketState.CLOSED) {
+            throw new IllegalStateException("Ticket is closed");
+        }
         messages.add(TicketMessage.fromTeam(senderId, text, sentAt));
     }
 
     private void addMentorMessage(UserId senderId, String text, LocalDateTime sentAt) {
+        if (this.state == TicketState.CLOSED) {
+            throw new IllegalStateException("Ticket is closed");
+        }
         messages.add(TicketMessage.fromMentor(senderId, text, sentAt));
     }
 
@@ -98,10 +92,10 @@ public class Ticket {
     public LocalDateTime createdAt() { return createdAt; }
     public List<TicketMessage> messages() { return List.copyOf(messages); }
 
-    private static String requireText(String value, String field) {
-        Objects.requireNonNull(value, field + " cannot be null");
+    private static String requireText(String value) {
+        Objects.requireNonNull(value, "subject" + " cannot be null");
         if (value.isBlank()) {
-            throw new IllegalArgumentException(field + " cannot be blank");
+            throw new IllegalArgumentException("subject" + " cannot be blank");
         }
         return value.trim();
     }

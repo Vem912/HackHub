@@ -3,17 +3,19 @@ package it.unicam.cs.ids.hackhub.presentation.controller;
 import it.unicam.cs.ids.hackhub.application.dto.command.OpenTicketCommand;
 import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListHackathonTicketsCommand;
 import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListTeamTicketsCommand;
+import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListTicketMessagesCommand;
+import it.unicam.cs.ids.hackhub.application.port.in.ticketing.ListTicketMessagesUseCase;
 import it.unicam.cs.ids.hackhub.application.port.in.ticketing.ListTicketsUseCase;
 import it.unicam.cs.ids.hackhub.application.port.in.ticketing.OpenTicketUseCase;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TicketId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import it.unicam.cs.ids.hackhub.presentation.dto.request.AddTicketMessageRequest;
 import it.unicam.cs.ids.hackhub.presentation.dto.request.OpenTicketRequest;
 import it.unicam.cs.ids.hackhub.presentation.dto.response.OpenTicketResponse;
 import it.unicam.cs.ids.hackhub.presentation.dto.response.TicketMessageResponse;
 import it.unicam.cs.ids.hackhub.presentation.dto.response.TicketResponse;
-import it.unicam.cs.ids.hackhub.presentation.dto.utils.TicketStateFilter;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -27,12 +29,14 @@ public class TicketController {
 
     private final OpenTicketUseCase openTicketUseCase;
     private final ListTicketsUseCase listTicketsUseCase;
+    private final ListTicketMessagesUseCase listTicketMessagesUseCase;
 
     public TicketController(
-            OpenTicketUseCase openTicketUseCase, ListTicketsUseCase listTicketsUseCase
+            OpenTicketUseCase openTicketUseCase, ListTicketsUseCase listTicketsUseCase, ListTicketMessagesUseCase listTicketMessagesUseCase
     ) {
         this.openTicketUseCase = openTicketUseCase;
         this.listTicketsUseCase = listTicketsUseCase;
+        this.listTicketMessagesUseCase = listTicketMessagesUseCase;
     }
 
     @PostMapping("/teams/{teamId}/tickets")
@@ -111,12 +115,27 @@ public class TicketController {
     }
 
     @GetMapping("/tickets/{ticketId}/messages")
+    @ResponseStatus(HttpStatus.OK)
     public List<TicketMessageResponse> listTicketMessages(
-            @PathVariable UUID hackathonId,
             @PathVariable UUID ticketId,
             @RequestParam UUID requesterId //da sostituire con l'id dell'utente autenticato @AuthenticationPrincipal AuthenticatedUser user
     ){
-        return null;
+        var command = new ListTicketMessagesCommand(
+                new TicketId(ticketId),
+                new UserId(requesterId)
+        );
+
+        var result = listTicketMessagesUseCase.listTicketMessages(command);
+
+        return result.stream()
+                .map(message -> new TicketMessageResponse(
+                        message.messageId().id(),
+                        message.senderId().value(),
+                        message.authorType().name(),
+                        message.content(),
+                        message.timestamp()
+                ))
+                .toList();
     }
 
     @PatchMapping("/tickets/{ticketId}/take-charge")

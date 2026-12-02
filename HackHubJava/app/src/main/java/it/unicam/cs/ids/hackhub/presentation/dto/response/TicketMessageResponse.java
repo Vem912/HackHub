@@ -5,9 +5,8 @@ import java.util.UUID;
 
 public record TicketMessageResponse(
         UUID messageId,
-        UUID ticketId,
         UUID senderId,
-        String type,
+        String authorType,
         String content,
         LocalDateTime timestamp
 ) {
