@@ -2,14 +2,18 @@ package it.unicam.cs.ids.hackhub.infrastructure.persistence;
 
 import it.unicam.cs.ids.hackhub.application.port.out.TicketsRepository;
 import it.unicam.cs.ids.hackhub.domain.entity.Ticket;
+import it.unicam.cs.ids.hackhub.domain.enums.TicketState;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TicketId;
+import it.unicam.cs.ids.hackhub.domain.valueobject.ids.UserId;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Repository
 public class InMemoryTicketsRepository implements TicketsRepository {

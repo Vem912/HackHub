@@ -4,9 +4,11 @@ import it.unicam.cs.ids.hackhub.application.dto.command.OpenTicketCommand;
 import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListHackathonTicketsCommand;
 import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListTeamTicketsCommand;
 import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListTicketMessagesCommand;
+import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.TakeInChargeTicketCommand;
 import it.unicam.cs.ids.hackhub.application.port.in.ticketing.ListTicketMessagesUseCase;
 import it.unicam.cs.ids.hackhub.application.port.in.ticketing.ListTicketsUseCase;
 import it.unicam.cs.ids.hackhub.application.port.in.ticketing.OpenTicketUseCase;
+import it.unicam.cs.ids.hackhub.application.port.in.ticketing.TakeInChargeTicketUseCase;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TicketId;
@@ -30,13 +32,15 @@ public class TicketController {
     private final OpenTicketUseCase openTicketUseCase;
     private final ListTicketsUseCase listTicketsUseCase;
     private final ListTicketMessagesUseCase listTicketMessagesUseCase;
+    private final TakeInChargeTicketUseCase takeInChargeTicketUseCase;
 
     public TicketController(
-            OpenTicketUseCase openTicketUseCase, ListTicketsUseCase listTicketsUseCase, ListTicketMessagesUseCase listTicketMessagesUseCase
+            OpenTicketUseCase openTicketUseCase, ListTicketsUseCase listTicketsUseCase, ListTicketMessagesUseCase listTicketMessagesUseCase, TakeInChargeTicketUseCase takeInChargeTicketUseCase
     ) {
         this.openTicketUseCase = openTicketUseCase;
         this.listTicketsUseCase = listTicketsUseCase;
         this.listTicketMessagesUseCase = listTicketMessagesUseCase;
+        this.takeInChargeTicketUseCase = takeInChargeTicketUseCase;
     }
 
     @PostMapping("/teams/{teamId}/tickets")
@@ -139,12 +143,19 @@ public class TicketController {
     }
 
     @PatchMapping("/tickets/{ticketId}/take-charge")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @ResponseStatus(HttpStatus.OK)
     public void takeInCharge(
             @PathVariable UUID hackathonId,
             @PathVariable UUID ticketId,
             @RequestParam UUID mentorId //da sostituire con l'id dell'utente autenticato @AuthenticationPrincipal AuthenticatedUser user
-    ){}
+    ){
+        var command = new TakeInChargeTicketCommand(
+                new HackathonId(hackathonId),
+                new TicketId(ticketId),
+                new UserId(mentorId)
+        );
+        takeInChargeTicketUseCase.takeInChargeTicket(command);
+    }
 
     @PostMapping("/tickets/{ticketId}/messages")
     @ResponseStatus(HttpStatus.CREATED)

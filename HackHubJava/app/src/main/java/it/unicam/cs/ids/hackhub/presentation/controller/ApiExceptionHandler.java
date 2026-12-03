@@ -118,4 +118,16 @@ public class ApiExceptionHandler {
     public ProblemDetail handleMentorNotAuthorized(MentorNotAuthorizedException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, exception.getMessage());
     }
+
+    @ExceptionHandler(TicketNotOpenException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ProblemDetail handleTicketAlreadyAssigned(TicketNotOpenException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(TicketNotAssociatedWithHackathonException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ProblemDetail handleTicketNotAssociatedWithHackathon(TicketNotAssociatedWithHackathonException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
 }

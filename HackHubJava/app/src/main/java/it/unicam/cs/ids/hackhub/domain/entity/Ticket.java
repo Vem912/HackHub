@@ -53,6 +53,12 @@ public class Ticket {
         return ticket;
     }
 
+    /**
+     * Assigns the ticket to a mentor and changes its state to IN_PROGRESS.
+     *
+     * @param mentorId the ID of the mentor taking charge of the ticket
+     * @throws IllegalStateException if the ticket is not in the OPEN state
+     */
     public void takeInCharge(UserId mentorId) {
         Objects.requireNonNull(mentorId, "mentorId cannot be null");
         if (state != TicketState.OPEN) {
@@ -81,6 +87,11 @@ public class Ticket {
             throw new IllegalStateException("Ticket is closed");
         }
         messages.add(TicketMessage.fromMentor(senderId, text, sentAt));
+    }
+
+    public boolean belongsTo(HackathonId hackathonId) {
+        Objects.requireNonNull(hackathonId, "hackathonId cannot be null");
+        return this.hackathonId.equals(hackathonId);
     }
 
     public TicketId id() { return id; }
