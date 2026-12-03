@@ -49,7 +49,7 @@ public class Ticket {
     ) {
         var ticket = new Ticket(
                 TicketId.generate(), requesterId, hackathonId, subject, createdAt);
-        ticket.addTeamMessage(initialSenderId, initialMessage, createdAt);
+        ticket.messages.add(TicketMessage.fromTeam(initialSenderId, initialMessage, createdAt));
         return ticket;
     }
 
@@ -68,23 +68,44 @@ public class Ticket {
         this.state = TicketState.IN_PROGRESS;
     }
 
+    /**
+     * Closes the ticket and changes its state to CLOSED.
+     *
+     * @throws IllegalStateException if the ticket is not in the IN_PROGRESS state
+     */
     public void close() {
         if (state != TicketState.IN_PROGRESS) {
-            throw new IllegalStateException("Ticket in in state " + state + ", it must be IN_PROGRESS to be closed");
+            throw new IllegalStateException("Ticket is not in progress");
         }
         this.state = TicketState.CLOSED;
     }
 
-    private void addTeamMessage(UserId senderId, String text, LocalDateTime sentAt) {
-        if (this.state == TicketState.CLOSED) {
-            throw new IllegalStateException("Ticket is closed");
+    /**
+     * Adds a message to the ticket from the team.
+     *
+     * @param senderId the ID of the user sending the message
+     * @param text the content of the message
+     * @param sentAt the timestamp when the message was sent
+     * @throws IllegalStateException if the ticket is not in the IN_PROGRESS state
+     */
+    public void addTeamMessage(UserId senderId, String text, LocalDateTime sentAt) {
+        if (this.state != TicketState.IN_PROGRESS) {
+            throw new IllegalStateException("Ticket is not in progress");
         }
         messages.add(TicketMessage.fromTeam(senderId, text, sentAt));
     }
 
-    private void addMentorMessage(UserId senderId, String text, LocalDateTime sentAt) {
-        if (this.state == TicketState.CLOSED) {
-            throw new IllegalStateException("Ticket is closed");
+    /**
+     * Adds a message to the ticket from a mentor.
+     *
+     * @param senderId the ID of the user sending the message
+     * @param text the content of the message
+     * @param sentAt the timestamp when the message was sent
+     * @throws IllegalStateException if the ticket is not in the IN_PROGRESS state
+     */
+    public void addMentorMessage(UserId senderId, String text, LocalDateTime sentAt) {
+        if (this.state != TicketState.IN_PROGRESS) {
+            throw new IllegalStateException("Ticket is not in progress");
         }
         messages.add(TicketMessage.fromMentor(senderId, text, sentAt));
     }
@@ -109,5 +130,10 @@ public class Ticket {
             throw new IllegalArgumentException("subject" + " cannot be blank");
         }
         return value.trim();
+    }
+
+    public boolean isMentorAssignedToTicket(UserId mentorId) {
+        Objects.requireNonNull(mentorId, "mentorId cannot be null");
+        return this.mentorId != null && this.mentorId.equals(mentorId);
     }
 }

@@ -37,4 +37,8 @@ public record StaffStructure(List<StaffAssignment> assignments) {
                 .map(StaffAssignment::role)
                 .findFirst();
     }
+
+    public boolean isStaff(UserId userId) {
+        return false;
+    }
 }

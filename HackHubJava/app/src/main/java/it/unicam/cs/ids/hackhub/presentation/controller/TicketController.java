@@ -1,14 +1,8 @@
 package it.unicam.cs.ids.hackhub.presentation.controller;
 
 import it.unicam.cs.ids.hackhub.application.dto.command.OpenTicketCommand;
-import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListHackathonTicketsCommand;
-import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListTeamTicketsCommand;
-import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.ListTicketMessagesCommand;
-import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.TakeInChargeTicketCommand;
-import it.unicam.cs.ids.hackhub.application.port.in.ticketing.ListTicketMessagesUseCase;
-import it.unicam.cs.ids.hackhub.application.port.in.ticketing.ListTicketsUseCase;
-import it.unicam.cs.ids.hackhub.application.port.in.ticketing.OpenTicketUseCase;
-import it.unicam.cs.ids.hackhub.application.port.in.ticketing.TakeInChargeTicketUseCase;
+import it.unicam.cs.ids.hackhub.application.dto.command.ticketing.*;
+import it.unicam.cs.ids.hackhub.application.port.in.ticketing.*;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.HackathonId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TeamId;
 import it.unicam.cs.ids.hackhub.domain.valueobject.ids.TicketId;
@@ -33,14 +27,16 @@ public class TicketController {
     private final ListTicketsUseCase listTicketsUseCase;
     private final ListTicketMessagesUseCase listTicketMessagesUseCase;
     private final TakeInChargeTicketUseCase takeInChargeTicketUseCase;
+    private final AddTicketMessageUseCase addTicketMessageUseCase;
 
     public TicketController(
-            OpenTicketUseCase openTicketUseCase, ListTicketsUseCase listTicketsUseCase, ListTicketMessagesUseCase listTicketMessagesUseCase, TakeInChargeTicketUseCase takeInChargeTicketUseCase
+            OpenTicketUseCase openTicketUseCase, ListTicketsUseCase listTicketsUseCase, ListTicketMessagesUseCase listTicketMessagesUseCase, TakeInChargeTicketUseCase takeInChargeTicketUseCase, AddTicketMessageUseCase addTicketMessageUseCase
     ) {
         this.openTicketUseCase = openTicketUseCase;
         this.listTicketsUseCase = listTicketsUseCase;
         this.listTicketMessagesUseCase = listTicketMessagesUseCase;
         this.takeInChargeTicketUseCase = takeInChargeTicketUseCase;
+        this.addTicketMessageUseCase = addTicketMessageUseCase;
     }
 
     @PostMapping("/teams/{teamId}/tickets")
@@ -165,7 +161,22 @@ public class TicketController {
             @RequestParam UUID senderId, //da sostituire con l'id del mittente autenticato @AuthenticationPrincipal AuthenticatedUser user
             @Valid @RequestBody AddTicketMessageRequest request
     ){
-        return null;
+        var command = new AddTicketMessageCommand(
+                new HackathonId(hackathonId),
+                new TicketId(ticketId),
+                new UserId(senderId),
+                request.message()
+        );
+
+        var result = addTicketMessageUseCase.addTicketMessage(command);
+
+        return new TicketMessageResponse(
+                result.messageId().id(),
+                result.senderId().value(),
+                result.authorType().name(),
+                result.content(),
+                result.timestamp()
+        );
     }
 
     @PatchMapping("/tickets/{ticketId}/conclude")
